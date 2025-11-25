@@ -1,0 +1,262 @@
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #0d1117;
+    color: #e6edf3;
+}
+
+/* ============================== HEADER =============================== */
+header {
+    background: linear-gradient(135deg, #0a192f, #112240, #1e3a8a);
+    padding: 40px 20px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+header h1 { margin: 0; font-size: 38px; font-weight: 700; }
+header p { margin-top: 8px; font-size: 18px; opacity: 0.9; }
+
+/* ============================== NAVBAR =============================== */
+nav {
+    background: #0b132b;
+    padding: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav .logo {
+    color: #4da6ff;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+nav .menu {
+    display: flex;
+    gap: 25px;
+}
+
+nav .menu a {
+    color: #e6edf3;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+nav .menu a:hover { color: #4da6ff; }
+
+.hamburger { display: none; flex-direction: column; cursor: pointer; }
+.hamburger span {
+    width: 28px; height: 3px;
+    background: white;
+    margin: 5px 0;
+}
+
+@media (max-width: 900px) {
+    nav .menu {
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 100%;
+        flex-direction: column;
+        background: #0b132b;
+        padding: 20px 0;
+        text-align: center;
+        border-bottom: 4px solid #1e3a8a;
+    }
+    nav .menu.show { display: flex; }
+    .hamburger { display: flex; }
+}
+
+/* ============================== HERO =============================== */
+.hero {
+    background:
+        linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)),
+        url('https://images.unsplash.com/photo-1518770660439-4636190af475')
+        no-repeat center center/cover;
+    height: 450px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #4da6ff;
+    font-size: 32px;
+    font-weight: 700;
+    padding: 10px;
+    text-shadow: 0 4px 20px black;
+}
+
+/* ============================== TENTANG =============================== */
+#tentang { padding: 70px 20px; background: #161b22; }
+#tentang h2 {
+    text-align: center;
+    font-size: 34px;
+    color: #4da6ff;
+    margin-bottom: 40px;
+}
+
+.tentang-container {
+    max-width: 950px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.tentang-card {
+    background: #0d1117;
+    padding: 30px;
+    border-radius: 16px;
+    border-left: 6px solid #1e40af;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.8s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+.tentang-card.show { opacity: 1; transform: translateY(0); }
+
+/* ============================== WHY =============================== */
+#why { padding: 70px 20px; background: #0d1117; }
+#why h2 {
+    text-align: center;
+    color: #4da6ff;
+    font-size: 34px;
+    margin-bottom: 40px;
+}
+
+.why-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.why-card {
+    background: #161b22;
+    padding: 25px;
+    border-radius: 16px;
+    border-bottom: 5px solid #1e40af;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.8s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+.why-card.show { opacity: 1; transform: translateY(0); }
+
+.why-card h3 { color: #4da6ff; margin-bottom: 10px; }
+
+/* ============================== LAYANAN =============================== */
+#layanan { padding: 70px 20px; background: #161b22; }
+#layanan h2 {
+    text-align: center; font-size: 34px;
+    color: #4da6ff; margin-bottom: 40px;
+}
+
+.services {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+.service {
+    background: #0d1117;
+    padding: 25px;
+    border-radius: 18px;
+    border-bottom: 5px solid #1e40af;
+    transition: 0.4s;
+    opacity: 0;
+    transform: translateY(40px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+.service.show { opacity: 1; transform: translateY(0); }
+.service:hover { transform: translateY(-10px); box-shadow: 0 12px 35px rgba(0,0,0,0.6); }
+
+.service h3 { color: #4da6ff; font-size: 22px; margin-bottom: 12px; }
+
+/* ============================== KONTAK =============================== */
+#kontak { padding: 70px 20px; background: #161b22; }
+#kontak h2 {
+    text-align: center;
+    color: #4da6ff;
+    font-size: 34px;
+    margin-bottom: 40px;
+}
+
+.kontak-container {
+    max-width: 850px;
+    margin: auto;
+    background: #0d1117;
+    padding: 45px;
+    border-radius: 20px;
+    border-left: 6px solid #1e40af;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.8s ease;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.55);
+}
+.kontak-container.show { opacity: 1; transform: translateY(0); }
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+form label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #4da6ff;
+}
+
+form input, form textarea {
+    padding: 12px 14px;
+    border: 2px solid #1e3a8a;
+    background: #0f1624;
+    color: #e6edf3;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+form input:focus, form textarea:focus {
+    border-color: #4da6ff;
+    outline: none;
+    box-shadow: 0 0 10px rgba(77,166,255,0.5);
+}
+
+form button {
+    padding: 14px;
+    border: none;
+    background: #1e40af;
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+form button:hover {
+    background: #4da6ff;
+    box-shadow: 0 0 15px rgba(77,166,255,0.6);
+}
+
+/* ============================== FOOTER =============================== */
+footer {
+    background: #0a0f18;
+    padding: 15px;
+    text-align: center;
+    color: #4da6ff;
+}
